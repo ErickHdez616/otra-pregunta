@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#113538">
-<meta name="description" content="¿Qué aprendemos de un acierto? Laboratorio bilingüe de razonamiento algebraico con mosaicos y doce casos ficticios.">
+<meta name="theme-color" content="#4333bc">
+<meta name="description" content="Un marco fijo, franjas que se repiten y cinco fórmulas para contar mosaicos. Diseñé doce secuencias para descubrir qué pregunta separa dos reglas.">
 <title>Otra pregunta · Álgebra con mosaicos</title>
 <link rel="stylesheet" href="atelier.css">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
@@ -13,64 +13,65 @@
 <body>
 <header>
   <div class="shell nav">
-    <a href="#main" class="wordmark"><img alt="" width="34" height="34" src="mark.svg">Otra pregunta</a>
+    <a href="#main" class="wordmark"><img alt="" width="34" height="34" src="mark.svg"><span data-s="Otra pregunta|One more question">Otra pregunta</span></a>
     <nav><a class="wide" href="#study" data-s="Resultados|Results">Resultados</a>
-      <a class="wide" href="https://github.com/ErickHdez616/otra-pregunta" data-s="Código ↗|Source ↗">Código ↗</a>
+      <a class="wide" href="https://github.com/ErickHdez616/otra-pregunta" data-s="Código|Source">Código</a>
       <button type="button" id="lang">English</button>
     </nav>
   </div>
 </header>
-<main class="shell" id="main">
-<noscript>Activa JavaScript para usar el taller. El código y los ejercicios en papel están en el repositorio.</noscript>
-<section class="intro">
-  <div>
-    <p class="eyebrow" data-s="Club de álgebra  /  Piezas y patrones|Algebra club  /  Tiles and patterns"></p>
-    <h1 data-s="¿Qué preguntarías después?|What would you ask next?"></h1>
+<main id="main">
+<noscript>Activa JavaScript para contar las piezas. Las fichas de papel están junto al código.</noscript>
+<section class="wall" id="play" aria-labelledby="question">
+  <div class="intro">
+    <h1 id="question" data-s="¿Qué se repite?|What repeats?"></h1>
     <p id="intro"></p>
   </div>
-  <label class="switchcase"><span data-s="Ejercicio ficticio|Fictional sample"></span><select id="case"></select></label>
-</section>
-
-<div class="columns">
- <div class="surface left" id="play">
-  <div class="row">
-    <h2 data-s="Prueba otra figura|Try another pattern"></h2>
-    <button class="ghost" id="reset" type="button" data-s="Reiniciar|Reset"></button>
-  </div>
   <div class="studio">
-    <div class="legend"><span data-s="Marco fijo|Fixed frame"></span><span data-s="Franja|Strip"></span></div>
     <div id="tiles"></div>
     <p class="caption" id="caption"></p>
   </div>
-  <div class="selector">
-    <p id="xlabel" data-s="Franjas|Strips"></p>
-    <div class="stepper" role="group" aria-labelledby="xlabel" id="strip"></div>
+  <div class="controls">
+    <div class="selector">
+      <p id="xlabel" data-s="Franjas|Strips"></p>
+      <div class="stepper" role="group" aria-labelledby="xlabel" id="strip"></div>
+    </div>
+    <label for="count" data-s="¿Cuántas piezas hay?|How many tiles?"></label>
+    <div class="answer">
+      <input type="text" inputmode="numeric" autocomplete="off" id="count" maxlength="8" aria-describedby="error">
+      <button type="button" id="test" class="coral" data-s="Contar|Check count"></button>
+      <button type="button" id="skip" class="ghost" data-s="Sin respuesta|Skip"></button>
+    </div>
+    <span id="error" role="alert"></span>
+    <output id="counted" for="count" aria-live="polite"></output>
+    <div id="shortAnswer" hidden><span id="equation"></span> <a href="#reasoning" data-s="Ver fórmulas|See formulas"></a></div>
+    <div class="selection">
+      <label class="switchcase"><span data-s="Secuencia|Sequence"></span><select id="case"></select></label>
+      <button class="ghost" id="reset" type="button" data-s="Reiniciar|Reset"></button>
+    </div>
   </div>
-  <p id="suggest"></p>
-  <label for="count" data-s="¿Cuántas piezas hay en total?|How many tiles in total?"></label>
-  <div class="answer">
-    <input type="text" inputmode="numeric" autocomplete="off" id="count" maxlength="8" aria-describedby="error">
-    <button type="button" id="test" class="coral" data-s="Probar respuesta|Try answer"></button>
-    <button type="button" id="skip" class="ghost" data-s="Sin respuesta|No answer"></button>
+</section>
+<div class="shell">
+<section class="reasoning" id="reasoning" aria-labelledby="cluesTitle">
+  <div class="surface">
+    <div class="row"><h2 id="cluesTitle" data-s="Las pistas|The clues"></h2><span id="stamp"></span></div>
+    <div class="history" id="history"></div>
+    <p id="suggest"></p>
+    <p id="hint"></p>
   </div>
-  <span id="error" role="alert"></span>
-  <p id="hint"></p>
- </div>
- <div class="surface right">
-  <div class="row"><h2 data-s="Pistas para el tutor|Tutor’s notebook"></h2><span id="stamp"></span></div>
-  <div class="history" id="history"></div>
-  <div class="row rules">
-    <h3 id="why"></h3>
-    <button type="button" id="reveal" aria-pressed="false"></button>
+  <div class="surface">
+    <div class="row rules">
+      <h3 id="why"></h3>
+      <button type="button" id="reveal" aria-pressed="false"></button>
+    </div>
+    <ol id="fits"></ol>
+    <div id="answerbox" role="status"></div>
+    <p class="footnote" data-s="Una cuenta no revela el razonamiento. Pide que te lo expliquen con el dibujo.|A count alone cannot tell you how someone thought. Ask them to explain their drawing."></p>
   </div>
-  <ol id="fits"></ol>
-  <div id="answerbox" role="status"></div>
-  <p class="footnote" data-s="Una coincidencia numérica no revela cómo pensó una persona. Pídele que lo explique con su dibujo.|A number cannot tell you how someone thought. Ask them to walk you through their drawing."></p>
- </div>
-</div>
+</section>
 <section id="team" aria-labelledby="notesTitle">
- <p class="eyebrow" data-s="Seguimiento  /  Solo una simulación|Follow-up  /  Simulation only"></p>
- <h2 id="notesTitle" data-s="La misma evidencia, dos conversaciones|Same evidence, two conversations"></h2>
+ <p class="eyebrow" data-s="Notas de clase|Class notes"></p>
+ <h2 id="notesTitle" data-s="Cómo seguir la conversación|Where to take the conversation"></h2>
  <div class="notes columns">
    <article>
     <h3 data-s="Para quien imparte la próxima clase|For the next tutor"></h3>
@@ -79,18 +80,18 @@
    <article>
     <h3 data-s="Para la familia|For the family"></h3>
     <p id="consent"></p>
-    <label class="check" id="checkline"><input id="check" type="checkbox" autocomplete="off"><span data-s="Revisé el ejemplo y el permiso ficticio.|I checked the example and its mock permission."></span></label>
+    <label class="check" id="checkline"><input id="check" type="checkbox" autocomplete="off"><span data-s="Revisé los pasos y el permiso de la ficha.|I checked the steps and permission on the sheet."></span></label>
     <div id="family" role="status"></div>
    </article>
  </div>
- <p class="footnote" data-s="Todo sucede en esta página. No ingreses datos personales. Las notas se recalculan aquí y no se envían.|Everything happens on this page. Leave out personal data. Notes are calculated here and never sent."></p>
+ <p class="footnote" data-s="Escribí las doce secuencias y sus permisos como material de clase. Las notas cambian con el recuento y nunca se envían.|I wrote these twelve sequences and their permissions as class materials. Notes change with the count and stay on this page."></p>
 </section>
 <section id="study" class="study" aria-labelledby="resultsTitle">
  <div>
-  <p class="eyebrow" data-s="Experimento  /  2,240 casos generados|Experiment  /  2,240 generated cases"></p>
+  <p class="eyebrow" data-s="Método  /  2,240 combinaciones|Method  /  2,240 combinations"></p>
   <h2 id="resultsTitle" data-s="¿Siempre sirven dos franjas?|Do two strips always work?"></h2>
   <p id="measure"></p>
-  <a href="https://github.com/ErickHdez616/otra-pregunta/blob/main/METHOD.md" data-s="Ver el método y los límites ↗|See the method and limits ↗"></a>
+  <a href="https://github.com/ErickHdez616/otra-pregunta/blob/main/METHOD.md" data-s="Ver el método y los límites|See the method and limits"></a>
  </div>
  <div class="comparison">
   <p class="metricTitle" data-s="Casos con una sola fórmula restante de 438|Cases with just one formula left out of 438"></p>
@@ -98,6 +99,7 @@
   <p class="footnote" id="caveat"></p>
  </div>
 </section>
+</div>
 </main>
-<footer class="shell"><span data-s="Otra pregunta  /  Proyecto personal con asistencia de IA|Otra pregunta  /  Personal project with AI assistance"></span><a href="https://github.com/ErickHdez616/otra-pregunta" data-s="Código y fichas de clase ↗|Code and lesson notes ↗"></a></footer>
+<footer class="shell"><span data-s="Erick Hernández  /  Elaborado con apoyo de IA|Erick Hernández  /  Made with AI assistance"></span><a href="https://github.com/ErickHdez616/otra-pregunta" data-s="Código y fichas de clase|Code and lesson notes"></a></footer>
 </body></html>

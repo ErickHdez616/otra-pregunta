@@ -24,11 +24,11 @@ export function coaching(id,attempt,checked,en=false) {
     ask:[
       t('Falta una respuesta.','We need a response.'),
       t('Pregunta si se ve el dibujo o si conviene describirlo. Deja tiempo para responder.','Check that the drawing is accessible or offer to describe it. Leave time for a response.'),
-      t('Quedó pendiente una respuesta. Podemos probar con fichas de papel o describir la figura en voz alta.','One answer is still open. We can try paper tiles or describe the pattern out loud.')
+      t('Quedó pendiente una respuesta. Podemos usar fichas de papel o describir la figura en voz alta.','One answer is still open. We can try paper tiles or describe the pattern out loud.')
     ],
     probe:[
       t('Todavía hay varias explicaciones.','More than one rule fits.'),
-      t(`Prueba con x = ${next} y pregunta qué se mantiene al añadir una franja.`,`Try x = ${next} and ask what stays the same when one strip is added.`),
+      t(`Elige x = ${next} y pregunta qué se mantiene al añadir una franja.`,`Try x = ${next} and ask what stays the same when one strip is added.`),
       t('Nos falta comparar dos dibujos. Pueden marcar con un color lo que permanece y con otro lo que se agrega.','We still need to compare two drawings. Try one color for what stays and another for what gets added.')
     ],
     mixed:[
@@ -44,7 +44,7 @@ export function coaching(id,attempt,checked,en=false) {
     explain:[
       t('La cuenta coincide con el dibujo.','The count matches the drawing.'),
       t('Pide una explicación con palabras. Luego cambia las cantidades y pregunta cómo se adapta la regla.','Ask for an explanation in words. Then change both numbers and ask how the rule adapts.'),
-      t('La cuenta coincide con este patrón. Prueben cambiar el tamaño de la fila y explicar qué parte de la regla cambia.','The count matches this pattern. Try a different row length and explain which part of the rule changes.')
+      t('La cuenta coincide con este patrón. Cambien el tamaño de la fila y expliquen qué parte de la regla cambia.','The count matches this pattern. Try a different row length and explain which part of the rule changes.')
     ],
     compare:[
       t('Compara con las piezas del dibujo.','Compare with the tiles.'),
@@ -61,8 +61,8 @@ export function coaching(id,attempt,checked,en=false) {
   let reply=''
   if(attempt!==null) {
     const exact=predict('frame',b,s,last.x)
-    reply=last.y===null?t('Sin respuesta en el ensayo. Se conservan las pistas anteriores.','Practice question skipped. Earlier clues are unchanged.')
-      :last.y===exact?t(`Coincide con el mosaico. ${b} + ${s} × ${last.x} = ${exact}.`,`That fits the mosaic. ${b} + ${s} × ${last.x} = ${exact}.`)
+    reply=last.y===null?t('No se registró un recuento. Se conservan las pistas anteriores.','This count was skipped. Earlier clues are unchanged.')
+      :last.y===exact?t(`${b} + ${s} × ${last.x} = ${exact}.`,`${b} + ${s} × ${last.x} = ${exact}.`)
       :t(`En el dibujo hay ${exact} piezas. ${b} + ${s} × ${last.x} = ${exact}.`,`There are ${exact} tiles in the drawing. ${b} + ${s} × ${last.x} = ${exact}.`)
   }
   const lastNote=last.y===null?t('La última figura quedó abierta.','The last pattern is still open.')

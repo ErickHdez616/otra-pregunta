@@ -1,4 +1,4 @@
-// Finite examples for discussing evidence with a tutor. No student records.
+// Finite sequences for discussing evidence with a tutor. No student records.
 export const expressions = Object.freeze(['frame','repeat','constant','swap','strips'])
 export const questions = Object.freeze([0,1,2,3,4,5,6])
 
@@ -54,7 +54,7 @@ export function evidence(base, step, work) {
     return {x,branches,worst: Math.max(0,...branches.map(b=>b.rules.length))}
   })
   // Minimize the largest remaining group. Prefer more distinct outcomes,
-  // then the shortest positive example. Use zero last if the split is identical.
+  // then the shortest positive pattern. Use zero last if the split is identical.
   const best = all.filter(q=>!asked.has(q.x) && q.branches.length > 1).sort((a,b)=>
     a.worst-b.worst || b.branches.length-a.branches.length || (a.x || 7)-(b.x || 7)
   )[0] ?? null
@@ -64,8 +64,8 @@ export function evidence(base, step, work) {
 }
 
 // Paired observations make it possible to demonstrate misleading totals.
-// Each item is a fictional work sample. The right to share is simulated too.
-const examples = [
+// Each author-written sequence includes a flag for the family note.
+const designs = [
   ['A',4,3,[[1,7]], true],
   ['B',4,3,[[1,7],[2,14]], true],
   ['C',4,3,[[1,7],[2,10]], true],
@@ -79,7 +79,7 @@ const examples = [
   ['K',6,2,[[1,8],[1,8]], true],
   ['L',4,3,[[1,7],[2,10],[3,12]], false]
 ]
-export const samples=Object.freeze(examples.map(([id,base,step,rows,share])=>Object.freeze({
+export const samples=Object.freeze(designs.map(([id,base,step,rows,share])=>Object.freeze({
   id,base,step,share,work:Object.freeze(rows.map(([x,y])=>Object.freeze({x,y})))
 })))
 
